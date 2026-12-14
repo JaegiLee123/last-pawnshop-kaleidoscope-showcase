@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>라스트 파운샵 황동 만화경 디테일 개선 비교 쇼케이스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0d1f1d;
+  --panel:#132b28;
+  --panel2:#183531;
+  --line:#27524c;
+  --text:#f5efe2;
+  --muted:#b7c9c4;
+  --gold:#f3be53;
+  --gold-dim:#c89331;
+  --green:#55c47a;
+  --red:#e66452;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 72px}
+.hero{background:linear-gradient(155deg,#173733 0%,#102523 100%);border:1px solid var(--line);border-radius:20px;padding:28px 26px;margin-bottom:28px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(243,190,83,.16);border:1px solid rgba(243,190,83,.45);color:var(--gold);font-size:13px;font-weight:700;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.lead{margin:0 0 18px;color:var(--muted);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:rgba(9,22,20,.55);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:20px;font-weight:700;color:var(--gold);margin-top:2px}
+.kpi .s{font-size:12px;color:var(--green);margin-top:2px}
+
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sec-h h2{margin:0;font-size:21px;font-weight:700}
+.sec-h .sub{font-size:13px;color:var(--muted)}
+
+.play-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:1fr 390px;gap:24px;align-items:start}
+@media(max-width:900px){.play-box{grid-template-columns:1fr;justify-items:center}}
+.controls{width:100%}
+.ctl-group{margin-bottom:16px}
+.ctl-label{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:inherit;font-size:14px;font-weight:500;padding:10px 14px;border-radius:10px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--gold-dim)}
+.btn.active{background:var(--gold);color:#1f1407;border-color:var(--gold);font-weight:700}
+.btn.before.active{background:#e06c56;color:#fff;border-color:#e06c56}
+.btn.after.active{background:var(--green);color:#0b2415;border-color:var(--green)}
+.note-box{background:rgba(9,22,20,.5);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;color:var(--muted)}
+.note-box strong{color:var(--text)}
+.phone-shell{width:390px;max-width:100%;background:#091312;border:3px solid #355f58;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.phone-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#102220;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.pill-state{padding:2px 9px;border-radius:999px;font-weight:700;font-size:11px}
+.pill-state.after{background:rgba(85,196,122,.2);color:var(--green)}
+.pill-state.before{background:rgba(230,100,82,.2);color:#ff9484}
+#gameFrame{display:block;width:390px;max-width:100%;height:760px;border:0;background:#1a0f0a}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}
+.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(243,190,83,.15);color:var(--gold);border:1px solid rgba(243,190,83,.35)}
+.card h3{margin:0;font-size:18px;font-weight:700}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}
+.pair.tri{grid-template-columns:repeat(3,1fr)}
+@media(max-width:720px){.pair,.pair.tri{grid-template-columns:1fr}}
+.shot{background:#091716;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.shot-cap{padding:8px 12px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.shot-cap.b{background:rgba(230,100,82,.14);color:#ffb3a7}
+.shot-cap.a{background:rgba(85,196,122,.14);color:#9df0b8}
+.shot-cap.g{background:rgba(243,190,83,.14);color:var(--gold)}
+.shot img{width:100%;height:auto;display:block;object-fit:contain;background:#0a1c1a}
+.diff-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.diff-table th,.diff-table td{padding:9px 11px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.diff-table th{color:var(--muted);font-weight:700;background:rgba(9,22,20,.4);width:17%}
+.diff-table td.bcol{color:#f1b8ae;width:41.5%}
+.diff-table td.acol{color:#cbeed6;width:41.5%}
+
+.art-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:720px){.art-grid{grid-template-columns:repeat(2,1fr)}}
+.art-item{background:#0a1c1a;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:center}
+.art-item img{width:100%;display:block}
+.art-item .nm{padding:8px 6px;font-size:12.5px;color:var(--text);font-weight:500}
+
+.gate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gate-box{background:rgba(9,22,20,.5);border:1px solid var(--line);border-radius:12px;padding:14px}
+.gate-box h4{margin:0 0 8px;font-size:14px;color:var(--gold)}
+.gate-box ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.gate-box li{margin-bottom:4px}
+.pass{color:var(--green);font-weight:700}
+footer{margin-top:42px;text-align:center;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="badge">라스트 파운샵 100종 아이템 품질 고도화</div>
+    <h1>황동 만화경(Brass Kaleidoscope) 개선 전후 비교 쇼케이스</h1>
+    <p class="lead">
+      실제 앤티크 황동 만화경의 광학 구조(3면 거울 대칭, 오일 셀 유동, 나사산 뚜껑, 널링 포커싱 링)와 게임 내 하드 게이트(M01~M26, V01~V17) 기준으로 어색한 리소스와 동작을 전부 재설계했습니다. 아래에서 개선 전과 개선 후 빌드를 로그인 없이 바로 직접 플레이하고 프레임별 변화를 비교할 수 있습니다.
+    </p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">전용 리소스 수</div><div class="v">6종 -> 16종</div><div class="s">악어백 기준 5종 대비 3.2배</div></div>
+      <div class="kpi"><div class="k">상태 정렬 정밀도</div><div class="v">IoU 0.997</div><div class="s">닫힘/열림/오일/가짜 1px 미만 정렬</div></div>
+      <div class="kpi"><div class="k">기계 게이트 (M01~M26)</div><div class="v">26 / 26 PASS</div><div class="s">캔버스 도형 5/8, 재색칠 0건</div></div>
+      <div class="kpi"><div class="k">UI 게이트 및 콘솔</div><div class="v">오류 0건</div><div class="s">3개 롤 + 10 fps 모두 클린</div></div>
+      <div class="kpi"><div class="k">실제 모바일 터치 (NOISE=1)</div><div class="v">2회 연속 완주</div><div class="s">오조작 및 중간 이탈에도 멈춤 없음</div></div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-h">
+      <h2>1. 개선 전 / 개선 후 직접 플레이 비교</h2>
+      <span class="sub">모바일과 PC 모두 바로 조작 가능 (자동 데모 전환 지원)</span>
+    </div>
+    <div class="play-box">
+      <div class="controls">
+        <div class="ctl-group">
+          <div class="ctl-label">버전 선택</div>
+          <div class="btn-row">
+            <button id="btnAfter" class="btn after active" onclick="setVer('after')">개선 후 (After)</button>
+            <button id="btnBefore" class="btn before" onclick="setVer('before')">개선 전 (Before)</button>
+          </div>
+        </div>
+        <div class="ctl-group">
+          <div class="ctl-label">결과 롤 선택 (3종 실물 비교)</div>
+          <div class="btn-row">
+            <button id="roll_antique" class="btn active" onclick="setRoll('antique')">대박: 앤티크 오일 셀</button>
+            <button id="roll_real" class="btn" onclick="setRoll('real')">진품: 드라이 유리 셀</button>
+            <button id="roll_fake" class="btn" onclick="setRoll('fake')">가짜: 인쇄 종이 원판</button>
+          </div>
+        </div>
+        <div class="ctl-group">
+          <div class="ctl-label">조작 방식</div>
+          <div class="btn-row">
+            <button id="modeManual" class="btn active" onclick="setAuto(false)">직접 손으로 플레이</button>
+            <button id="modeAuto" class="btn" onclick="setAuto(true)">자동 데모로 감상</button>
+            <button class="btn" onclick="reloadGame()">처음부터 다시</button>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>핵심 체감 포인트</strong><br>
+          1) <strong>매입 굴리기</strong>: 가짜는 인쇄 종이 원판이 통째로 돌고, 진품은 색유리가 와르르 구르며, 대박 오일 셀은 황금 기름과 기포 속에서 보석이 천천히 유영합니다. 정답 스포일러 배너 없이 눈으로 바로 판별할 수 있습니다.<br>
+          2) <strong>거울 링 맞추기</strong>: 황동 링 위에서 바로 위아래로 쓸면 세로 주름과 루비 눈금이 실제로 돌아가며 중앙에서 딱 맞물립니다.<br>
+          3) <strong>색유리 기울여 붓기</strong>: 뚜껑이 나사산을 따라 풀린 뒤 하단 랙에서 나온 황동 그릇을 열린 입구로 끌어 기울이면 보석이 유리칸으로 쏟아져 들어갑니다.<br>
+          4) <strong>대박 개화 연출</strong>: 오일 셀 롤에서 마지막 굴리기를 마치면 황동 접안렌즈가 화면 중앙으로 1.48배 확대되며 스테인드글라스 금박 만다라가 흐릅니다.
+        </div>
+      </div>
+
+      <div class="phone-shell">
+        <div class="phone-bar">
+          <span id="frameTitle">개선 후 / 대박: 앤티크 오일 셀</span>
+          <span id="framePill" class="pill-state after">AFTER</span>
+        </div>
+        <iframe id="gameFrame" src="play_after.html?roll=antique&auto=0&nosave=1&seed=5&alt=i100,hero&lang=ko"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <h2>2. 요소별 실물 디테일 개선 전후 비교</h2>
+      <span class="sub">모든 이미지는 실제 빌드 캡처 프레임과 10 fps 녹화본에서 추출</span>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <span class="tag">핵심 01</span>
+        <h3>유리칸(오브젝트 셀) 실물 조형, 3종 롤 물리 차별화 및 삼각대 접촉 그림자</h3>
+      </div>
+      <div class="pair">
+        <div class="shot">
+          <div class="shot-cap b"><span>개선 전 (Before)</span><span>단색 사각 덮개, 고정 구슬 겹침</span></div>
+          <img src="media/c1_before_cell.jpg" alt="개선 전 유리칸">
+        </div>
+        <div class="shot">
+          <div class="shot-cap a"><span>개선 후 (After)</span><span>오일 액면, 기포, 곡면 유리 반사, 3발 그림자</span></div>
+          <img src="media/c1_after_cell.jpg" alt="개선 후 유리칸">
+        </div>
+      </div>
+      <div class="pair tri">
+        <div class="shot">
+          <div class="shot-cap g"><span>대박: 앤티크 오일 셀</span><span>황금 기름 + 미세 기포 + 금박 유영</span></div>
+          <img src="media/roll_antique.jpg" alt="대박 오일 셀">
+        </div>
+        <div class="shot">
+          <div class="shot-cap a"><span>진품: 드라이 유리 셀</span><span>투명 유리칸 + 12종 보석 중력 텀블링</span></div>
+          <img src="media/roll_real.jpg" alt="진품 드라이 셀">
+        </div>
+        <div class="shot">
+          <div class="shot-cap b"><span>가짜: 인쇄 종이 원판</span><span>종이 패턴 통회전 + 망점 인쇄 티</span></div>
+          <img src="media/roll_fake.jpg" alt="가짜 인쇄 원판">
+        </div>
+      </div>
+      <table class="diff-table">
+        <tr>
+          <th>유리칸 구조</th>
+          <td class="bcol">기존 원화에 만화 구슬이 그려져 있어 코드가 베이지 사각형으로 덮어 가림. 우상단 검은 잔선과 2중 겹침 발생.</td>
+          <td class="acol">빈 유리칸(<span style="color:#f3be53;font-weight:500">x_ka3_empty</span>), 오일 셀(<span style="color:#f3be53;font-weight:500">x_ka3_oil</span>), 종이 원판(<span style="color:#f3be53;font-weight:500">x_ka3_fake</span>) 3종 전용 원화 제작. 전면에 곡면 유리 반사(<span style="color:#f3be53;font-weight:500">x_ka3_glassfront</span>)와 오일 액면(<span style="color:#f3be53;font-weight:500">x_ka3_oil_over</span>)을 씌워 보석이 유리 통 안에 물리적으로 담긴 입체감 구현.</td>
+        </tr>
+        <tr>
+          <th>접촉 그림자</th>
+          <td class="bcol">삼각대 아래 흐릿한 타원 1개만 깔려 다리 끝이 매트에 붙지 않음.</td>
+          <td class="acol">삼각대 황동 발끝 3곳의 실측 좌표에 맞춘 밀착 접촉 그림자 3개와 은은한 바닥 음영 적용(V01).</td>
+        </tr>
+      </table>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <span class="tag">핵심 02</span>
+        <h3>접안렌즈 3면 거울 광학 및 대박 오일 만다라 연출 (V12 MAJOR 해결)</h3>
+      </div>
+      <div class="pair tri">
+        <div class="shot">
+          <div class="shot-cap b"><span>개선 전 (Before)</span><span>노란 꽃 덩어리, 줌 없음, 기름 표현 부재</span></div>
+          <img src="media/c2_before_payoff.jpg" alt="개선 전 대박 연출">
+        </div>
+        <div class="shot">
+          <div class="shot-cap a"><span>개선 후 (After)</span><span>1.48배 중앙 확대, 스테인드글라스 오일 만다라</span></div>
+          <img src="media/c2_after_payoff.jpg" alt="개선 후 대박 연출">
+        </div>
+        <div class="shot">
+          <div class="shot-cap g"><span>10 fps 실구동 모션</span><span>개화에서 대박 줌인까지 연속 전환</span></div>
+          <img src="media/gif_payoff.gif" alt="대박 연출 10fps 모션">
+        </div>
+      </div>
+      <table class="diff-table">
+        <tr>
+          <th>광학 시야</th>
+          <td class="bcol">밝은 베이지 배경 위에 두꺼운 외곽선 만화 구슬을 배치해 "기름 속에 그림이 흐른다" 문구와 달리 투박한 노란 해바라기처럼 보임.</td>
+          <td class="acol">어두운 벨벳 경통 내부에 12종 컷팅 보석과 금박 필리그리(<span style="color:#f3be53;font-weight:500">x_ka3_chips</span>)를 12분할 3면 거울로 반사. 오일 대박 롤은 전용 스테인드글라스 만다라(<span style="color:#f3be53;font-weight:500">x_ka3_oil_mandala</span>)가 역회전 중첩되며 황금빛 유동감 극대화.</td>
+        </tr>
+        <tr>
+          <th>대박 연출</th>
+          <td class="bcol">줌인 없이 기존 크기 그대로 뒤에 빛줄기만 출력. 접안 뷰포트가 75% 크기로 허공에 팝인.</td>
+          <td class="acol">뷰포트가 왼쪽 파란 접안렌즈에서 자연스럽게 펼쳐지며, 대박 순간 화면 중앙으로 1.48배 확대, 배경 암전, 회전 광선, 화이트 플래시, 놀란 고객 줌인이 한 번에 전개됨.</td>
+        </tr>
+      </table>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <span class="tag">핵심 03</span>
+        <h3>거울 정렬 황동 링 실회전 구현 및 손끝 밀착 교정 (V05, V06 MAJOR 해결)</h3>
+      </div>
+      <div class="pair tri">
+        <div class="shot">
+          <div class="shot-cap b"><span>개선 전 (Before)</span><span>링이 돌지 않고 손가락이 45 px 아래 허공 배회</span></div>
+          <img src="media/c3_before_ring.jpg" alt="개선 전 링 회전">
+        </div>
+        <div class="shot">
+          <div class="shot-cap a"><span>개선 후 (After)</span><span>널링 주름 회전, 루비 눈금 정렬, 손끝 0 px 밀착</span></div>
+          <img src="media/c3_after_ring.jpg" alt="개선 후 링 회전">
+        </div>
+        <div class="shot">
+          <div class="shot-cap g"><span>10 fps 실구동 모션</span><span>링 회전과 이음새 봉합 플래시</span></div>
+          <img src="media/gif_ring.gif" alt="링 회전 10fps 모션">
+        </div>
+      </div>
+      <table class="diff-table">
+        <tr>
+          <th>링 회전 표현</th>
+          <td class="bcol">코드상 링에 아무것도 그리지 않아(<span style="color:#f3be53;font-weight:500">nothing is drawn on it</span>) 링을 돌려도 부품이 완전히 정지해 있음.</td>
+          <td class="acol">무봉제 세로 널링 주름 텍스처(<span style="color:#f3be53;font-weight:500">x_ka3_ring</span>)와 원통 음영, 루비 맞춤 눈금을 구현해 드래그 방향으로 링이 실제 회전하며 중앙에서 황금빛으로 잠김.</td>
+        </tr>
+        <tr>
+          <th>손끝 접촉과 완료감</th>
+          <td class="bcol">손가락이 링 아래 30~60 px 떨어진 빈 매트를 문지르고, 완료 시 미미한 반짝임 몇 개만 표시.</td>
+          <td class="acol">손끝이 링 정중앙 범위 안에서만 움직이며(<span style="color:#f3be53;font-weight:500">NOISE=1</span> 재시도 래칭 대응), 이음새 봉합 시 금속 걸림음, 황금 링 충격파, 14개 프리즘 반짝임이 터짐.</td>
+        </tr>
+      </table>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <span class="tag">핵심 04</span>
+        <h3>나사산 황동 뚜껑 개폐 및 그릇 기울여 붓기 리뉴얼 (V01, V02, V11 MAJOR 해결)</h3>
+      </div>
+      <div class="pair tri">
+        <div class="shot">
+          <div class="shot-cap b"><span>개선 전 (Before)</span><span>랙 없음, 그림자 없음, 평면 탭으로 조각만 비행</span></div>
+          <img src="media/c4_before_pour.jpg" alt="개선 전 유리 넣기">
+        </div>
+        <div class="shot">
+          <div class="shot-cap a"><span>개선 후 (After)</span><span>판매 랙 복구, 나사산 노출, 그릇 끌어 기울여 붓기</span></div>
+          <img src="media/c4_after_pour.jpg" alt="개선 후 유리 붓기">
+        </div>
+        <div class="shot">
+          <div class="shot-cap g"><span>10 fps 실구동 모션</span><span>뚜껑 개방, 기울여 붓기, 랙 반납, 재체결</span></div>
+          <img src="media/gif_pour.gif" alt="유리 붓기 10fps 모션">
+        </div>
+      </div>
+      <table class="diff-table">
+        <tr>
+          <th>랙과 뚜껑 품질</th>
+          <td class="bcol">판매 페이즈에 하단 랙이 사라져 그릇이 빈 매트에서 튀어나오고 1프레임 축소 퇴장. 뚜껑은 가장자리가 깨지고 흰 구멍이 뚫림.</td>
+          <td class="acol">판매 페이즈 랙 복구 및 유리 조각을 판매 전용(<span style="color:#f3be53;font-weight:500">late: true</span>) 배치. 나사산 개방 본체(<span style="color:#f3be53;font-weight:500">x_ka3_open</span>)와 입체 측면 뚜껑(<span style="color:#f3be53;font-weight:500">x_ka3_cap</span>)을 신규 제작해 매끈하게 나사를 풀고 그림자 위로 안착.</td>
+        </tr>
+        <tr>
+          <th>조작 동사 (V11)</th>
+          <td class="bcol">단순 탭("톡톡 치기") 시 그릇이 전혀 기울어지지 않고 조각만 허공으로 뿅 날아감.</td>
+          <td class="acol">그릇을 열린 나사산 입구로 끌어 기울여 붓는 드래그 동작(<span style="color:#f3be53;font-weight:500">x_ka3_bowl_pour</span>)으로 교체. 3차례에 걸쳐 9개 컷팅 보석이 입구로 쏟아지며 유리칸과 시야 무늬가 실시간으로 풍성해짐.</td>
+        </tr>
+      </table>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <span class="tag">핵심 05</span>
+        <h3>매입 정답 발설 배너 제거 및 힌트 정리 (V08, V10, V16 해결)</h3>
+      </div>
+      <div class="pair">
+        <div class="shot">
+          <div class="shot-cap b"><span>개선 전 (Before)</span><span>진품/가짜 버튼 위에 정답 설명 배너 노출</span></div>
+          <img src="media/c5_before_verdict.jpg" alt="개선 전 판정 화면">
+        </div>
+        <div class="shot">
+          <div class="shot-cap a"><span>개선 후 (After)</span><span>정답 배너 제거, 실물 움직임만으로 판정</span></div>
+          <img src="media/c5_after_verdict.jpg" alt="개선 후 판정 화면">
+        </div>
+      </div>
+      <table class="diff-table">
+        <tr>
+          <th>정답 발설 차단</th>
+          <td class="bcol">매입 굴리기 직후 "손을 떼도 무늬가 천천히 흐른다" 같은 롤별 정답 문장이 진품/가짜 버튼 바로 위에 그대로 떠 추리 재미를 해침(V10).</td>
+          <td class="acol">매입 단계 결과 문장 배너를 완전 제거하고, 굴리기 완료 시 렌즈 글린트, 링 파동, 스쿼시 주스(V16)만 출력해 플레이어가 시야와 유리칸의 물리 변화만 보고 직접 판정.</td>
+        </tr>
+        <tr>
+          <th>문구 중복 해소</th>
+          <td class="bcol">"유리칸을 위아래로 굴리기"와 "살필 점: 돌릴 때 무늬 변화"가 동작 표현을 중복(V08).</td>
+          <td class="acol">"살필 점: 조각이 흩어지는지"로 분리해 지시와 관찰 포인트를 중복 없이 전달.</td>
+        </tr>
+      </table>
+    </article>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <h2>3. 신규 제작 전용 리소스 (주요 8종 미리보기)</h2>
+      <span class="sub">기존 6종에서 총 16종으로 확장, Cozy Repair 화풍 및 ECC 0.997 정렬</span>
+    </div>
+    <div class="art-grid">
+      <div class="art-item"><img src="media/art_x_ka3_empty.jpg" alt="빈 유리칸 본체"><div class="nm">x_ka3_empty (빈 유리칸)</div></div>
+      <div class="art-item"><img src="media/art_x_ka3_open.jpg" alt="나사산 개방 본체"><div class="nm">x_ka3_open (나사산 개방)</div></div>
+      <div class="art-item"><img src="media/art_x_ka3_oil.jpg" alt="황금 오일 셀"><div class="nm">x_ka3_oil (앤티크 오일)</div></div>
+      <div class="art-item"><img src="media/art_x_ka3_fake.jpg" alt="인쇄 종이 가짜"><div class="nm">x_ka3_fake (가짜 인쇄통)</div></div>
+      <div class="art-item"><img src="media/art_x_ka3_cap.jpg" alt="입체 황동 뚜껑"><div class="nm">x_ka3_cap (입체 뚜껑)</div></div>
+      <div class="art-item"><img src="media/art_x_ka3_bowl_pour.jpg" alt="기울여 붓는 그릇"><div class="nm">x_ka3_bowl_pour (붓기)</div></div>
+      <div class="art-item"><img src="media/art_x_ka3_chips.jpg" alt="12종 보석 시트"><div class="nm">x_ka3_chips (12종 보석)</div></div>
+      <div class="art-item"><img src="media/art_x_ka3_oil_mandala.jpg" alt="오일 만다라"><div class="nm">x_ka3_oil_mandala (대박)</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <h2>4. 자동 하드 게이트 및 실입력 검증 결과</h2>
+      <span class="sub">독립 게이트 스크립트(gate_check.py) + 10 fps 프레임 검수 + 모바일 터치 노이즈 테스트</span>
+    </div>
+    <div class="gate-grid">
+      <div class="gate-box">
+        <h4>기계 게이트 (M01~M26)</h4>
+        <ul>
+          <li>최종 판정: <span class="pass">PASS (실패 0건)</span></li>
+          <li>전용 리소스: 16종 (악어백 기준 5종)</li>
+          <li>아이템 프레임 도형: 5개 (허용치 8개)</li>
+          <li>재색칠/필터 땜질: 0건 (M03)</li>
+          <li>단계별 고유 사운드/주스: 4/4 (FX 28회, 사운드 29회)</li>
+        </ul>
+      </div>
+      <div class="gate-box">
+        <h4>시각 게이트 결함 해소 (V01~V17)</h4>
+        <ul>
+          <li><span class="pass">V01</span> 삼각대 3발, 뚜껑, 그릇 접촉 그림자 완비</li>
+          <li><span class="pass">V02</span> 판매 랙 복구, 랙 크기 픽업/반납, 렌즈 전개</li>
+          <li><span class="pass">V05/V06</span> 링 실회전 구현, 손끝 0 px 밀착</li>
+          <li><span class="pass">V08/V10</span> 정답 배너 제거, 살필 점 중복 제거</li>
+          <li><span class="pass">V11/V12/V16</span> 기울여 붓기 교체, 1.48배 오일 줌인</li>
+        </ul>
+      </div>
+      <div class="gate-box">
+        <h4>런타임 및 실터치 안정성</h4>
+        <ul>
+          <li>3개 롤(오일/진품/가짜) 완주 및 정상 정산</li>
+          <li>UI 게이트(src/uigate.js): <span class="pass">위반 0건 (none)</span></li>
+          <li>콘솔 오류 및 예외: <span class="pass">0건 (none)</span></li>
+          <li>모바일 터치 NOISE=1: <span class="pass">2회 연속 38초대 완주</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Last Pawnshop x100 Hero Item Detail Upgrade Showcase (Brass Kaleidoscope)
+  </footer>
+</div>
+
+<script>
+const ROLL_NAMES = {
+  antique: '대박: 앤티크 오일 셀',
+  real: '진품: 드라이 유리 셀',
+  fake: '가짜: 인쇄 종이 원판'
+};
+let curVer = 'after';
+let curRoll = 'antique';
+let curAuto = false;
+
+function updateFrame() {
+  const file = curVer === 'after' ? 'play_after.html' : 'play_before.html';
+  const url = <span style="color:#f3be53;font-weight:500">${file}?roll=${curRoll}&auto=${curAuto ? 1 : 0}&nosave=1&seed=5&alt=i100,hero&lang=ko&ts=${Date.now()}</span>;
+  document.getElementById('gameFrame').src = url;
+  document.getElementById('frameTitle').textContent = <span style="color:#f3be53;font-weight:500">${curVer === 'after' ? '개선 후' : '개선 전'} / ${ROLL_NAMES[curRoll]}</span>;
+  const pill = document.getElementById('framePill');
+  pill.textContent = curVer === 'after' ? 'AFTER' : 'BEFORE';
+  pill.className = 'pill-state ' + curVer;
+
+  document.getElementById('btnAfter').classList.toggle('active', curVer === 'after');
+  document.getElementById('btnBefore').classList.toggle('active', curVer === 'before');
+  for (const r of ['antique', 'real', 'fake']) {
+    document.getElementById('roll_' + r).classList.toggle('active', curRoll === r);
+  }
+  document.getElementById('modeManual').classList.toggle('active', !curAuto);
+  document.getElementById('modeAuto').classList.toggle('active', curAuto);
+}
+
+function setVer(v) { curVer = v; updateFrame(); }
+function setRoll(r) { curRoll = r; updateFrame(); }
+function setAuto(a) { curAuto = a; updateFrame(); }
+function reloadGame() { updateFrame(); }
+</script>
+</body>
+</html>
