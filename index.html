@@ -21,7 +21,7 @@
   --red:#e66452;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}
 .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 72px}
 .hero{background:linear-gradient(155deg,#173733 0%,#102523 100%);border:1px solid var(--line);border-radius:20px;padding:28px 26px;margin-bottom:28px}
@@ -67,7 +67,7 @@ h1{margin:0 0 10px;font-size:28px;font-weight:700;letter-spacing:-.02em}
 .pair.tri{grid-template-columns:repeat(3,1fr)}
 @media(max-width:720px){.pair,.pair.tri{grid-template-columns:1fr}}
 .shot{background:#091716;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.shot-cap{padding:8px 12px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.shot-cap{padding:8px 12px;font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;border-bottom:1px solid var(--line)}
 .shot-cap.b{background:rgba(230,100,82,.14);color:#ffb3a7}
 .shot-cap.a{background:rgba(85,196,122,.14);color:#9df0b8}
 .shot-cap.g{background:rgba(243,190,83,.14);color:var(--gold)}
@@ -409,9 +409,9 @@ let curAuto = false;
 
 function updateFrame() {
   const file = curVer === 'after' ? 'play_after.html' : 'play_before.html';
-  const url = <span style="color:#f3be53;font-weight:500">${file}?roll=${curRoll}&auto=${curAuto ? 1 : 0}&nosave=1&seed=5&alt=i100,hero&lang=ko&ts=${Date.now()}</span>;
+  const url = file + '?roll=' + curRoll + '&auto=' + (curAuto ? 1 : 0) + '&nosave=1&seed=5&alt=i100,hero&lang=ko&ts=' + Date.now();
   document.getElementById('gameFrame').src = url;
-  document.getElementById('frameTitle').textContent = <span style="color:#f3be53;font-weight:500">${curVer === 'after' ? '개선 후' : '개선 전'} / ${ROLL_NAMES[curRoll]}</span>;
+  document.getElementById('frameTitle').textContent = (curVer === 'after' ? '개선 후' : '개선 전') + ' / ' + ROLL_NAMES[curRoll];
   const pill = document.getElementById('framePill');
   pill.textContent = curVer === 'after' ? 'AFTER' : 'BEFORE';
   pill.className = 'pill-state ' + curVer;
